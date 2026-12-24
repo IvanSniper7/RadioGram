@@ -1,0 +1,41 @@
+name: Build RadioGram Android Full
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [FullAfat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc
+      - name: Sources and patch
+        run: |
+          git clone https://github.com/exteraSquad/exteraGram.git src
+          git -C src checkout b4d852f48f2734a0bee1a74a0939be621612262a
+          git -C src submodule update --init --recursive --depth=1
+          echo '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' | base64 -d | tar xJf -
+          python3 patch.py src
+      - name: SDK
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "ndk;29.0.14206865"
+      - name: Keys
+        working-directory: src
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_HASH: ${{ secrets.APP_HASH }}
+          PASS: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          printf 'APP_ID = %s\nAPP_HASH = "%s"\nMAPS_V2_API = none\nSIGNING_KEY_PASSWORD = %s\nSIGNING_KEY_ALIAS = radiogram\nSIGNING_KEY_STORE_PASSWORD = %s\n' "$APP_ID" "$APP_HASH" "$PASS" "$PASS" > API_KEYS
+          echo "$KEYSTORE" | base64 -d > TMessagesProj/config/exteraGram.jks
+      - name: Build
+        working-directory: src
+        run: ./gradlew :TMessagesProj:assemble${{ matrix.variant }}Debug
+      - uses: actions/upload-artifact@v4
+        with: {name: 'RadioGram-${{ matrix.variant }}', path: src/TMessagesProj/build/outputs/apk/**/*.apk}
